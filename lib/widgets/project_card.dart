@@ -62,6 +62,7 @@ class ItemCard extends StatelessWidget {
               context,
             ).showSnackBar(const SnackBar(content: Text('Berhasil logout.')));
           } else if (item.name == 'Tambah Pengalaman') {
+            if (!await ensureLoggedIn(context) || !context.mounted) return;
             Navigator.push(
               context,
               MaterialPageRoute(
