@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:myportofolio_mobile/models/experience.dart';
+import 'package:myportofolio_mobile/screens/experience_detail_screen.dart';
 import 'package:myportofolio_mobile/services/api_client.dart';
+import 'package:myportofolio_mobile/widgets/left_drawer.dart';
 import 'package:provider/provider.dart';
 
 class ExperienceListScreen extends StatefulWidget {
@@ -35,6 +37,7 @@ class _ExperienceListScreenState extends State<ExperienceListScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('Experiences')),
+      drawer: const LeftDrawer(),
       body: FutureBuilder<List<Experience>>(
         future: _experiencesFuture,
         builder: (context, snapshot) {
@@ -94,6 +97,13 @@ class _ExperienceListScreenState extends State<ExperienceListScreen> {
                         experience.category,
                         experience.description,
                       ].join('\n'),
+                    ),
+                    onTap: () => Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) =>
+                            ExperienceDetailScreen(experience: experience),
+                      ),
                     ),
                   ),
                 );
