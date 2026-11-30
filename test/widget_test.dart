@@ -142,6 +142,7 @@ void main() {
 
   testWidgets('Login dan logout dari menu memperbarui sesi', (tester) async {
     await tester.pumpWidget(MyApp(apiClient: api()));
+    await tester.ensureVisible(find.text('Login'));
     await tester.tap(find.text('Login'));
     await tester.pumpAndSettle();
     await login(tester);
